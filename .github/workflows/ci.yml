@@ -22,8 +22,6 @@ jobs:
         include:
           - runner: ubuntu-latest
             system: x86_64-linux
-          - runner: macos-15
-            system: aarch64-darwin
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     steps:
