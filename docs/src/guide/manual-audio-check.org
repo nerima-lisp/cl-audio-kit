@@ -1,12 +1,10 @@
-# Manual audio check
-
-## Before running
-
+#+TITLE: Manual audio check
+* Before running
 1. From the repository root, use your operating system's sound settings to select the output device you intend to test.
 2. Confirm that the selected device is connected and that its volume is audible.
-3. Run the check below from the repository root. `device` is omitted, so the library opens PortAudio's default output device.
+3. Run the check below from the repository root. =device= is omitted, so the library opens PortAudio's default output device.
 
-```sh
+#+begin_src sh
 nix develop --command sbcl --script /dev/stdin <<'LISP'
 (require :asdf)
 (asdf:load-system "cl-audio-kit")
@@ -26,24 +24,17 @@ nix develop --command sbcl --script /dev/stdin <<'LISP'
               frames
               (cl-audio-kit:stream-latency stream)))))
 LISP
-```
+#+end_src
 
-The command writes 48,000 mono float32 frames at 48 kHz, a one-second 440 Hz
-tone. Check that SBCL reports 48,000 frames, then listen for the tone on the
-selected device.
+The command writes 48,000 mono float32 frames at 48 kHz, a one-second 440 Hz tone. Check that SBCL reports 48,000 frames, then listen for the tone on the selected device.
 
-The returned frame count shows that the blocking write completed, and the
-latency value reports the stream's output latency in seconds. Neither confirms
-that sound reached the selected output. An operator must listen and confirm
-the tone manually.
+The returned frame count shows that the blocking write completed, and the latency value reports the stream's output latency in seconds. Neither confirms that sound reached the selected output. An operator must listen and confirm the tone manually.
 
-If the command cannot load PortAudio, check that `CL_AUDIO_KIT_PORTAUDIO_LIBRARY` is unset or names a full library file. The flake shell supplies its pinned Nix store path by default.
+If the command cannot load PortAudio, check that =CL_AUDIO_KIT_PORTAUDIO_LIBRARY= is unset or names a full library file. The flake shell supplies its pinned Nix store path by default.
 
-To exercise the in-memory write path without audio hardware, create a
-recording device, pass it as `:device`, then check the captured sample count
-and first value:
+To exercise the in-memory write path without audio hardware, create a recording device, pass it as =:device=, then check the captured sample count and first value:
 
-```sh
+#+begin_src sh
 nix develop --command sbcl --script /dev/stdin <<'LISP'
 (require :asdf)
 (asdf:load-system "cl-audio-kit")
@@ -62,4 +53,4 @@ nix develop --command sbcl --script /dev/stdin <<'LISP'
             (length captured)
             (aref captured 0))))
 LISP
-```
+#+end_src

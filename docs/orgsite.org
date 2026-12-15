@@ -1,0 +1,11 @@
+#+TITLE: cl-audio-kit
+#+DESCRIPTION: Blocking PortAudio output for Common Lisp
+#+SITE_URL: https://nerima-lisp.github.io/cl-audio-kit/
+#+REPO_URL: https://github.com/nerima-lisp/cl-audio-kit
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting started]]
+- Guide
+  - [[file:src/guide/manual-audio-check.org][Manual audio check]]
+- Reference
+  - [[file:src/reference/api.org][API]]

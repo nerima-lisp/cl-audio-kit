@@ -1,0 +1,7 @@
+#+TITLE: cl-audio-kit
+cl-audio-kit provides blocking audio output through PortAudio from Common Lisp. Its in-memory recording device supports tests and applications that need to inspect samples without opening hardware.
+
+* Start here
+- [[file:getting-started.org][Getting started]] loads the system in the Nix development shell.
+- [[file:guide/manual-audio-check.org][Manual audio check]] plays a one-second 440 Hz tone through the default output device.
+- [[file:reference/api.org][API reference]] describes output streams and the recording device.
