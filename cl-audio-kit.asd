@@ -13,8 +13,7 @@
      (:file "recording")
      (:file "portaudio")
      (:file "stream"))))
-  :in-order-to
-  ((asdf:test-op (asdf:test-op "cl-audio-kit/test"))))
+  :in-order-to ((asdf:test-op (asdf:test-op "cl-audio-kit/test"))))
 (asdf:defsystem "cl-audio-kit/test"
   :depends-on ("cl-audio-kit" "cl-weave")
   :serial t

@@ -7,4 +7,5 @@
 (in-package #:cl-audio-kit/test)
 
 (defun run-tests ()
-  (cl-weave:run-all :reporter :spec :pass-with-no-tests nil))
+  (unless (cl-weave:run-all :reporter :spec :pass-with-no-tests nil)
+    (error "cl-audio-kit tests failed")))
